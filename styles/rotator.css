@@ -47,14 +47,14 @@
 .rotator-ghost[data-offset="1"] {
   font-size: clamp(0.95rem, 1.5vw, 1.18rem);
   color: var(--text-secondary);
-  opacity: 0.5;
+  opacity: 0.6;
 }
 
 .rotator-ghost[data-offset="-2"],
 .rotator-ghost[data-offset="2"] {
   font-size: clamp(0.78rem, 1.15vw, 0.95rem);
   color: var(--text-muted);
-  opacity: 0.18;
+  opacity: 0.3;
 }
 
 .rotator-ghost:hover {

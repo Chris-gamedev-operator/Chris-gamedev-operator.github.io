@@ -3,41 +3,56 @@
  */
 
 PORTFOLIO_DATA.skillGroups = [
-    {
-        category: "Core Systems + Architecture",
+{
+        category: "Runtime & Architecture",
         items: [
             {
-                id: "state-machines",
-                label: "Custom State Machine",
-                summary: "Modular C# state controllers and state classes for player traversal and enemy behavior loops.",
-                projects: ["luzzbiteyear", "towerup", "canary-grave"]
+                id: "decoupled-events",
+                label: "ScriptableObject Event Channels",
+                summary: "Decoupling systems through asset-backed events so gameplay, UI, and audio can react without tight references.",
+                projects: ["luzzbiteyear", "space7"]
             },
-
             {
-                id: "decoupled-architecture",
-                label: "ScriptableObject Events + Pooling",
-                summary: "Asset-driven event channels and object pooling to reduce coupling, GC spikes, and runtime stutter",
-                projects: ["luzzbiteyear", "canary-grave", "space7"]
+                id: "object-pooling",
+                label: "Object Pooling & Runtime Hygiene",
+                summary: "Reusing frequent projectiles, enemies, and feedback instances to avoid allocation spikes and scene clutter.",
+                projects: ["canary-grave", "luzzbiteyear", "space7"]
             }
-            /** INSERT NEXT ITEM ENTRY HERE */
         ]
     },
 
     {
-        category: "Gameplay + Tooling + Collaboration",
+        category: "Gameplay & AI Systems",
+        items: [
+            {
+                id: "state-machines",
+                label: "C# State Machines",
+                summary: "Encapsulating player movement states (like wallrunning/climbing) and enemy behavior states with clear transitions.",
+                projects: ["towerup", "canary-grave", "luzzbiteyear"]
+            },
+            {
+                id: "spatial-placement",
+                label: "Spatial Placement & Mode Logic",
+                summary: "Handling mode switching and real-time placement validation for building and world interaction.",
+                projects: ["space7"]
+            }
+        ]
+    },
+
+    {
+        category: "Editor Tooling & Workflow",
         items: [
             {
                 id: "editor-tooling",
-                label: "Custom Editor & Placement Systems",
-                summary: "Blender-inspired editor array tool and real time spatial building placement validation",
-                projects: ["space7", "towerup"]
+                label: "Unity Editor Tools",
+                summary: "Building custom editor utilities—such as a Blender-inspired ArrayModifier—to speed up level and layout iteration.",
+                projects: ["towerup", "space7"]
             },
-
             {
                 id: "team-workflow",
-                label: "Cross-Discipline + Audio/VFX Hooks",
-                summary: "Integrating SFX/VFX triggers, animator state hooks, and shared infrastructure across team repositories",
-                projects: ["space7", "luzzbiteyear", "canary-grave"]
+                label: "Animator & Audio/VFX Integration",
+                summary: "Wiring state machine behaviours, SFX/VFX triggers, and modular scripts into shared team repositories.",
+                projects: ["canary-grave", "luzzbiteyear", "space7"]
             }
         ]
     }

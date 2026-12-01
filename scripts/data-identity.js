@@ -4,32 +4,46 @@
  */
 
 PORTFOLIO_DATA.identityRoles = [
-    {
-        text: "a Game Developer",
+{
+        text: "building C# gameplay systems",
         targetType: "skill",
         targetId: "state-machines",
-        note: "Building responsive gameplay loops, state machines, and traversal systems in C# and Unity."
+        note: "Designing traversal loops, modular state machines, and crisp player/AI controls in Unity."
     },
 
     {
-        text: "a C# Systems Programmer",
+        text: "structuring decoupled architecture",
         targetType: "skill",
         targetId: "decoupled-architecture",
-        note: "Structuring maintainable runtime systems, ScriptableObject event channels, and object pooling."
+        note: "Using ScriptableObject event channels, object pooling, and clean boundaries to keep systems maintainable."
     },
 
     {
-        text: "an Editor Tooling Builder",
+        text: "building custom Editor Tools",
         targetType: "skill",
         targetId: "editor-tooling",
-        note: "Creating custom Unity Editor workflows—like Blender-style array placement—to speed up level assembly."
+        note: "Creating Unity Editor workflows—like Blender-style array placement—to speed up level and scene assembly."
     },
 
     {
-        text: "a Team Collaborator",
+        text: "working with colleagues",
         targetType: "skill",
         targetId: "team-workflow",
-        note: "Working cleanly alongside colleagues/coworkers without stepping on shared prefabs or scenes."
+        note: "Integrating cleanly with teammates, animators, and audio/VFX hooks without stepping on shared work."
+    },
+
+    {
+        text: "hunting down bugs",
+        targetType: "skill",
+        targetId: "team-workflow",
+        note: "Tracking down state desyncs, unintended side effects, and root causes instead of band-aiding symptoms."
+    },
+
+    {
+        text: "a gamer",
+        targetType: "personal",
+        targetId: "gamer-lens",
+        note: "Years of playing across genres give an immediate feel for pacing, responsiveness, telegraphing, and what breaks immersion."
     },
 
     {
@@ -38,20 +52,6 @@ PORTFOLIO_DATA.identityRoles = [
         targetId: "human-baseline",
         note: "Loving family member with open mind and heart to share moments of joy, hardship and hopes."      // i miss you
     },
-
-    {
-    text: "a Gamer",
-    targetType: "personal", 
-    targetId: "team-workflow",
-    note: "Playing and working together are different, but gaming offers experience as a developer to know what may work and what doesn't"
-    },
-
-    {
-    text: "a bughunter",
-    targetType: "skill",     // "skill" | "personal"
-    targetId: "team-workflow",       // mathing skill item id or personal note id
-    note: "working through bugs and fix unintended features"            // short line shown when inspected
-    }
 
     /** INSERT NEXT ROLE ENTRY HERE*/
 ];
