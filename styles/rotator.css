@@ -1,0 +1,108 @@
+/* ==========================================================================
+   ROTATOR — Active box with frameless outer options        // Made by Gemini
+   ========================================================================== */
+
+.identity-rotator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0.65rem 0;
+}
+
+.rotator-prefix {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  color: var(--text-secondary);
+}
+
+.rotator-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.22));
+}
+
+.rotator-band {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  padding-left: 0.65rem;
+}
+
+.rotator-ghost {
+  all: unset;
+  font-family: var(--font-display);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  border-left: 2px solid rgba(0, 240, 255, 0.28);
+  padding-left: 0.55rem;
+  transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.rotator-ghost[data-offset="-1"],
+.rotator-ghost[data-offset="1"] {
+  font-size: clamp(0.95rem, 1.5vw, 1.18rem);
+  color: var(--text-secondary);
+  opacity: 0.5;
+}
+
+.rotator-ghost[data-offset="-2"],
+.rotator-ghost[data-offset="2"] {
+  font-size: clamp(0.78rem, 1.15vw, 0.95rem);
+  color: var(--text-muted);
+  opacity: 0.18;
+}
+
+.rotator-ghost:hover {
+  opacity: 0.88;
+  color: var(--neon-cyan);
+  transform: translateX(3px);
+}
+
+.rotator-slot {
+  --cut-tl: 16px;
+  --cut-br: 16px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 1.65rem 0.65rem 1.35rem;
+  min-width: min(100%, 360px);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 2.15rem);
+  color: #8af9ff;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(255, 42, 109, 0.14));
+  border: 1.5px solid var(--neon-cyan);
+  border-radius: 0;
+  clip-path: polygon(
+    var(--cut-tl) 0,
+    100% 0,
+    100% calc(100% - var(--cut-br)),
+    calc(100% - var(--cut-br)) 100%,
+    0 100%,
+    0 var(--cut-tl)
+  );
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.16s ease, border-color 0.2s ease;
+}
+
+.rotator-slot:hover,
+.rotator-slot:focus-visible {
+  outline: none;
+  border-color: var(--neon-pink);
+  transform: translateY(-2px);
+}
+
+.rotator-hint {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--neon-amber);
+  background: rgba(9, 13, 20, 0.88);
+  border: 1px solid rgba(255, 190, 11, 0.45);
+  padding: 0.15rem 0.45rem;
+}

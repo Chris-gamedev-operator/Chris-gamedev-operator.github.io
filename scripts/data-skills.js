@@ -8,7 +8,7 @@ PORTFOLIO_DATA.skillGroups = [
         items: [
             {
                 id: "state-machines",
-                label: "Customa State Machine",
+                label: "Custom State Machine",
                 summary: "Modular C# state controllers and state classes for player traversal and enemy behavior loops.",
                 projects: ["luzzbiteyear", "towerup", "canary-grave"]
             },
@@ -19,7 +19,6 @@ PORTFOLIO_DATA.skillGroups = [
                 summary: "Asset-driven event channels and object pooling to reduce coupling, GC spikes, and runtime stutter",
                 projects: ["luzzbiteyear", "canary-grave", "space7"]
             }
-
             /** INSERT NEXT ITEM ENTRY HERE */
         ]
     },

@@ -36,7 +36,22 @@ PORTFOLIO_DATA.identityRoles = [
         text: "a Brother & Son",      // 
         targetType: "personal",
         targetId: "human-baseline",
-        note: "loving family member with open mind and heart to share moments of joy, hardship and hopes."      // i miss you
+        note: "Loving family member with open mind and heart to share moments of joy, hardship and hopes."      // i miss you
+    },
+
+    {
+    text: "a Gamer",
+    targetType: "personal", 
+    targetId: "team-workflow",
+    note: "Playing and working together are different, but gaming offers experience as a developer to know what may work and what doesn't"
+    },
+
+    {
+    text: "a bughunter",
+    targetType: "skill",     // "skill" | "personal"
+    targetId: "team-workflow",       // mathing skill item id or personal note id
+    note: "working through bugs and fix unintended features"            // short line shown when inspected
     }
+
     /** INSERT NEXT ROLE ENTRY HERE*/
 ];

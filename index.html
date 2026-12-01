@@ -5,7 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chris // Gamedev</title>
-    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/layout.css" />
+    <link rel="stylesheet" href="./styles/rotator.css" />
+    <link rel="stylesheet" href="./styles/skills-projects.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com"/>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Play:wght@400;700&family=Share+Tech+Mono&family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet" />  </head>
@@ -25,8 +28,8 @@
       </button>
       <nav class="nav-menu" id="navMenu" aria-label="Section-navigation">
         <a href="#about" class="local-link is-active" data-label="[01] ABOUT">[01] ABOUT</a>
-        <a href="#projects" class="local-link" data-label="[02] PROJECTS">[02] PROJECTS</a>
-        <a href="#skills" class="local-link" data-label="[03] SKILLS">[03] SKILLS</a>
+        <a href="#skills" class="local-link" data-label="[02] SKILLS">[02] SKILLS</a>
+        <a href="#projects" class="local-link" data-label="[03] PROJECTS">[03] PROJECTS</a>
       </nav>
     </header>
 
@@ -53,10 +56,20 @@
         </p>
       </section>
 
-      <!-- [02] PROJECTS -->
+      <!-- [02] SKILLS -->
+      <section id="skills" class="panel">
+        <div class="panel-header">// 02_SKILLS</div>
+        <p class="section-intro">
+          Select a capability to highlight the projects where it was implemented.
+        </p>
+        <div id="skillsContainer" class="skills-groups"></div>
+        <div id="skillDetailBox" class="skill-detail-box"></div>
+      </section>
+
+      <!-- [03] PROJECTS -->
       <section id="projects" class="panel">
         <div class="panel-header">
-          <span>// 02_PROJECTS // ARCHIVE TERMINAL</span>
+          <span>// 03_PROJECTS // ARCHIVE TERMINAL</span>
         </div>
         <p class="section-intro">
           Select a project tab to inspect media captures, architectural contributions, and direct C# script links. 
@@ -67,15 +80,6 @@
         <article id="projectViewer" class="project-viewer" role="tabpanel" aria-live="polite"></article>
       </section>
 
-      <!-- [03] SKILLS -->
-      <section id="skills" class="panel">
-        <div class="panel-header">// 03_SKILLS</div>
-        <p class="section-intro">
-          Select a capability to highlight the projects where it was implemented.
-        </p>
-        <div id="skillsContainer" class="skills-groups"></div>
-        <div id="skillDetailBox" class="skill-detail-box"></div>
-      </section>
     </main>
 
 
@@ -109,7 +113,9 @@
           </svg>
           <span>LinkedIn</span>
         </a>
-      </div>      <p class="footer-note">
+      </div>
+      
+      <p class="footer-note">
         Commit attribution note: Earlier repository commits appear under my previous GitHub handle
         (<code>Chris-gme-DM</code>).
       </p>

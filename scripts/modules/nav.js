@@ -21,7 +21,7 @@ export function initNavigation() {
         });
     });
 
-    const sections = ["about","projects","skills"]
+    const sections = ["about","skills","projects"]
         .map((id) => document.getElementById(id))
         .filter(Boolean);
     

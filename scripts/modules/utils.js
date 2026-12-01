@@ -3,7 +3,7 @@ export function escapeHTML(str) {
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
+        .replace(/"/g, "&quot;");
 }
 
 export function escapeAttr(str) {

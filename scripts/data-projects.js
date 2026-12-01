@@ -4,6 +4,7 @@
  *     ./media/img/<id>/Thumb.png
  *     ./media/img/<id>/screenshots/<desc>_XX.png
  *     ./media/img/<id>/techshots/<desc>_XX.png
+ *     ./media/av/<id>/<desc>_XX.mp4/.wav
  */
 PORTFOLIO_DATA.projects = [
     {
@@ -27,6 +28,9 @@ PORTFOLIO_DATA.projects = [
             "./media/img/space7/techshots/S7_Code_BuildingManager_PlacemenetValidation.png",
             "./media/img/space7/techshots/S7_Code_PlayerControllerMonolith.png",
             "./media/img/space7/techshots/S7_GravityManipulation.png"
+        ],
+        videos: [
+            
         ]
     },
 
