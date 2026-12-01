@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BASE — Tokens, resets, typography, scrollbar, and lit headlines      Made by Gemini
+   BASE — Tokens, resets, typography, scrollbar, and lit headlines
    ========================================================================== */
 
 :root {
@@ -9,16 +9,25 @@
   --bg-terminal: #0a0f18;
 
   --border-dim: #24334d;
-  --border-active: #00f0ff;
 
   --text-primary: #f4f8ff;
   --text-secondary: #cad8ed;
   --text-muted: #92a6c4;
 
-  --neon-cyan: #00f0ff;
-  --neon-pink: #ff2a6d;
-  --neon-amber: #ffbe0b;
-  --neon-green: #05ffa1;
+  /* Dominance-ordered accents (edit here to re-theme globally) */
+  --accent-primary: #00f0ff;
+  --accent-primary-rgb: 0, 240, 255;
+
+  --accent-secondary: #05ffa1;
+  --accent-secondary-rgb: 5, 255, 161;
+
+  --accent-tertiary: #ffbe0b;
+  --accent-tertiary-rgb: 255, 190, 11;
+
+  /* Active section accent defaults (overridden per section & on body) */
+  --section-accent: var(--accent-primary);
+  --section-accent-rgb: var(--accent-primary-rgb);
+  --border-active: var(--accent-primary);
 
   --font-display: "Share Tech Mono", "Source Code Pro", monospace;
   --font-mono: "Source Code Pro", monospace;
@@ -50,8 +59,8 @@ body {
   min-height: 100vh;
   background-color: var(--bg-void);
   background-image:
-    radial-gradient(circle at 15% 12%, rgba(0, 240, 255, 0.09), transparent 42%),
-    radial-gradient(circle at 85% 24%, rgba(255, 42, 109, 0.08), transparent 44%),
+    radial-gradient(circle at 15% 12%, rgba(var(--accent-primary-rgb), 0.09), transparent 42%),
+    radial-gradient(circle at 85% 24%, rgba(var(--accent-secondary-rgb), 0.07), transparent 44%),
     linear-gradient(rgba(22, 33, 52, 0.32) 1px, transparent 1px),
     linear-gradient(90deg, rgba(22, 33, 52, 0.32) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
@@ -73,30 +82,30 @@ body::after {
 }
 
 a {
-  color: var(--neon-cyan);
+  color: var(--accent-primary);
   text-decoration: none;
   transition: color 0.18s ease, text-shadow 0.18s ease;
 }
 
 a:hover {
   color: #9bf9ff;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+  text-shadow: 0 0 10px rgba(var(--accent-primary-rgb), 0.55);
 }
 
 code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  background: rgba(0, 240, 255, 0.1);
+  background: rgba(var(--accent-primary-rgb), 0.1);
   color: #82f9ff;
   padding: 0.15em 0.42em;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(0, 240, 255, 0.25);
+  border: 1px solid rgba(var(--accent-primary-rgb), 0.25);
 }
 
 /* Neon scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 240, 255, 0.65) var(--bg-terminal);
+  scrollbar-color: rgba(var(--accent-primary-rgb), 0.65) var(--bg-terminal);
 }
 
 *::-webkit-scrollbar {
@@ -110,17 +119,21 @@ code {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(0, 240, 255, 0.78), rgba(0, 168, 204, 0.65));
+  background: linear-gradient(
+    180deg,
+    rgba(var(--accent-primary-rgb), 0.78),
+    rgba(var(--accent-primary-rgb), 0.45)
+  );
   border-radius: 999px;
   border: 2px solid var(--bg-terminal);
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: var(--neon-cyan);
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.65);
+  background: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(var(--accent-primary-rgb), 0.65);
 }
 
-/* Lit headlines */
+/* Lit headlines (tinted by the enclosing section's --section-accent) */
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   letter-spacing: 0.05em;
@@ -136,19 +149,19 @@ h2 {
   gap: 0.7rem;
   padding-bottom: 0.65rem;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+  border-bottom: 1px solid rgba(var(--section-accent-rgb), 0.38);
   text-shadow:
-    0 0 10px rgba(0, 240, 255, 0.45),
-    0 0 24px rgba(0, 240, 255, 0.18);
+    0 0 10px rgba(var(--section-accent-rgb), 0.42),
+    0 0 24px rgba(var(--section-accent-rgb), 0.18);
 }
 
 h2::before {
   content: "//";
-  color: var(--neon-pink);
+  color: var(--section-accent);
   font-weight: 700;
   text-shadow:
-    0 0 10px rgba(255, 42, 109, 0.65),
-    0 0 22px rgba(255, 42, 109, 0.3);
+    0 0 10px rgba(var(--section-accent-rgb), 0.65),
+    0 0 22px rgba(var(--section-accent-rgb), 0.3);
 }
 
 /* ---------- Chamfered Plates (Top-Left + Deeper Bottom-Right) ---------- */
@@ -176,15 +189,12 @@ h2::before {
 }
 
 #about,
+#skills,
+#projects,
 .project-viewer,
 .lightbox-frame {
   --cut-tl: 24px;
   --cut-br: 42px;
-}
-
-.rotator-slot {
-  --cut-tl: 22px;
-  --cut-br: 38px;
 }
 
 /* ---------- Rectangular Smaller Interactive Elements ---------- */

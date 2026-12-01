@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ROTATOR — Active box with frameless outer options        // Made by Gemini
+   ROTATOR — Active box with frameless outer options
    ========================================================================== */
 
 .identity-rotator {
@@ -21,7 +21,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.25rem;
-  filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.22));
+  filter: drop-shadow(0 0 14px rgba(var(--accent-primary-rgb), 0.22));
 }
 
 .rotator-band {
@@ -38,7 +38,7 @@
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
-  border-left: 2px solid rgba(0, 240, 255, 0.28);
+  border-left: 2px solid rgba(var(--accent-primary-rgb), 0.28);
   padding-left: 0.55rem;
   transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
@@ -47,19 +47,19 @@
 .rotator-ghost[data-offset="1"] {
   font-size: clamp(0.95rem, 1.5vw, 1.18rem);
   color: var(--text-secondary);
-  opacity: 0.6;
+  opacity: 0.5;
 }
 
 .rotator-ghost[data-offset="-2"],
 .rotator-ghost[data-offset="2"] {
   font-size: clamp(0.78rem, 1.15vw, 0.95rem);
   color: var(--text-muted);
-  opacity: 0.3;
+  opacity: 0.25;
 }
 
 .rotator-ghost:hover {
   opacity: 0.88;
-  color: var(--neon-cyan);
+  color: var(--accent-primary);
   transform: translateX(3px);
 }
 
@@ -75,8 +75,12 @@
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.6vw, 2.15rem);
   color: #8af9ff;
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(255, 42, 109, 0.14));
-  border: 1.5px solid var(--neon-cyan);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--accent-primary-rgb), 0.18),
+    rgba(var(--accent-secondary-rgb), 0.12)
+  );
+  border: 1.5px solid var(--accent-primary);
   border-radius: 0;
   clip-path: polygon(
     var(--cut-tl) 0,
@@ -94,15 +98,15 @@
 .rotator-slot:hover,
 .rotator-slot:focus-visible {
   outline: none;
-  border-color: var(--neon-pink);
+  border-color: var(--accent-secondary);
   transform: translateY(-2px);
 }
 
 .rotator-hint {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--neon-amber);
+  color: var(--accent-tertiary);
   background: rgba(9, 13, 20, 0.88);
-  border: 1px solid rgba(255, 190, 11, 0.45);
+  border: 1px solid rgba(var(--accent-tertiary-rgb), 0.45);
   padding: 0.15rem 0.45rem;
 }

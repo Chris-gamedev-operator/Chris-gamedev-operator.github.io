@@ -1,8 +1,8 @@
 /* ==========================================================================
-   PROJECTS & SKILLS — Capability matrix, project tabs, dossier & lightbox      // Made by Gemini
+   PROJECTS & SKILLS — Color-coded matrix, horizontal mobile tabs & dossier
    ========================================================================== */
 
-/* ---------- Skills Matrix ---------- */
+/* ---------- Skills Matrix (--accent-secondary / Green) ---------- */
 .skills-groups {
   display: flex;
   flex-wrap: wrap;
@@ -13,17 +13,16 @@
 .skill-group {
   flex: 1 1 320px;
   background: var(--bg-panel);
-  border: 1px solid var(--border-dim);
-  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--accent-secondary-rgb), 0.26);
   padding: 1.25rem;
 }
 
 .skill-group-title {
   font-size: 1.05rem;
-  color: #ff5c8d;
+  color: var(--accent-secondary);
   text-transform: uppercase;
   margin-bottom: 0.85rem;
-  text-shadow: 0 0 10px rgba(255, 42, 109, 0.35);
+  text-shadow: 0 0 10px rgba(var(--accent-secondary-rgb), 0.35);
 }
 
 .skill-chips {
@@ -39,37 +38,35 @@
   background: var(--bg-terminal);
   color: var(--text-primary);
   border: 1px solid var(--border-dim);
-  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.16s ease;
 }
 
 .skill-chip:hover {
-  border-color: var(--neon-cyan);
-  color: var(--neon-cyan);
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
 }
 
 .skill-chip.is-active {
-  background: rgba(0, 240, 255, 0.16);
-  border-color: var(--neon-cyan);
+  background: rgba(var(--accent-secondary-rgb), 0.16);
+  border-color: var(--accent-secondary);
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+  box-shadow: 0 0 14px rgba(var(--accent-secondary-rgb), 0.25);
 }
 
 .skill-detail-box:not(:empty) {
   background: var(--bg-panel-elevated);
-  border: 1px solid var(--neon-cyan);
-  border-left: 4px solid var(--neon-pink);
-  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--accent-secondary-rgb), 0.5);
+  border-left: 4px solid var(--accent-secondary);
   padding: 1.2rem 1.35rem;
 }
 
 .detail-title {
   font-family: var(--font-display);
   font-size: 1.2rem;
-  color: var(--neon-cyan);
+  color: var(--accent-secondary);
   margin-bottom: 0.35rem;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+  text-shadow: 0 0 10px rgba(var(--accent-secondary-rgb), 0.35);
 }
 
 .detail-projects {
@@ -86,14 +83,13 @@
   font-family: var(--font-mono);
   font-size: 0.84rem;
   padding: 0.32rem 0.7rem;
-  background: rgba(255, 190, 11, 0.14);
-  color: var(--neon-amber);
-  border: 1px solid rgba(255, 190, 11, 0.55);
-  border-radius: var(--radius-sm);
+  background: rgba(var(--accent-tertiary-rgb), 0.14);
+  color: var(--accent-tertiary);
+  border: 1px solid rgba(var(--accent-tertiary-rgb), 0.55);
   cursor: pointer;
 }
 
-/* ---------- Project Tabs ---------- */
+/* ---------- Project Tabs (--accent-tertiary / Yellow-Amber) ---------- */
 .project-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -108,7 +104,6 @@
   text-align: left;
   background: var(--bg-panel);
   border: 1px solid var(--border-dim);
-  border-radius: var(--radius-md);
   padding: 0;
   overflow: hidden;
   color: var(--text-primary);
@@ -129,18 +124,20 @@
 
 .project-tab:hover {
   transform: translateY(-3px);
-  border-color: rgba(0, 240, 255, 0.65);
+  border-color: rgba(var(--accent-tertiary-rgb), 0.65);
 }
 
 .project-tab.is-active {
-  border-color: var(--neon-cyan);
+  border-color: var(--accent-tertiary);
   background: var(--bg-panel-elevated);
-  box-shadow: 0 0 0 1px var(--neon-cyan), 0 10px 28px rgba(0, 240, 255, 0.18);
+  box-shadow:
+    0 0 0 1px var(--accent-tertiary),
+    0 10px 28px rgba(var(--accent-tertiary-rgb), 0.18);
 }
 
 .project-tab.is-highlighted:not(.is-active) {
-  border-color: var(--neon-amber);
-  box-shadow: 0 0 16px rgba(255, 190, 11, 0.25);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 16px rgba(var(--accent-secondary-rgb), 0.25);
 }
 
 .tab-thumb-wrap {
@@ -187,13 +184,14 @@
 }
 
 .project-tab.is-active .tab-title {
-  color: var(--neon-cyan);
+  color: var(--accent-tertiary);
 }
 
 .tab-role {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: #ff5c8d;
+  color: var(--accent-tertiary);
+  opacity: 0.88;
   text-transform: uppercase;
 }
 
@@ -206,8 +204,7 @@
 /* ---------- Active Project Dossier Viewer ---------- */
 .project-viewer {
   background: var(--bg-terminal);
-  border: 1px solid var(--border-active);
-  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--accent-tertiary-rgb), 0.65);
   padding: 1.5rem;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
 }
@@ -226,15 +223,15 @@
 .viewer-kicker {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--neon-green);
+  color: var(--accent-secondary);
   margin-bottom: 0.25rem;
 }
 
 .viewer-title {
   font-size: clamp(1.35rem, 2.4vw, 1.9rem);
   margin: 0 0 0.2rem;
-  color: var(--neon-cyan);
-  text-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+  color: var(--accent-tertiary);
+  text-shadow: 0 0 12px rgba(var(--accent-tertiary-rgb), 0.4);
 }
 
 .viewer-role {
@@ -253,10 +250,9 @@
   font-family: var(--font-mono);
   font-size: 0.85rem;
   padding: 0.45rem 0.85rem;
-  background: rgba(0, 240, 255, 0.1);
-  border: 1px solid rgba(0, 240, 255, 0.5);
-  border-radius: var(--radius-sm);
-  color: var(--neon-cyan);
+  background: rgba(var(--accent-primary-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-primary-rgb), 0.5);
+  color: var(--accent-primary);
 }
 
 .viewer-grid {
@@ -272,7 +268,6 @@
   min-width: 0;
   background: var(--bg-panel);
   border: 1px solid var(--border-dim);
-  border-radius: var(--radius-md);
   padding: 1rem;
 }
 
@@ -300,21 +295,20 @@
   background: var(--bg-terminal);
   color: var(--text-secondary);
   border: 1px solid var(--border-dim);
-  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .mode-btn:hover:not(:disabled),
 .pager-btn:hover:not(:disabled) {
-  border-color: var(--neon-cyan);
-  color: var(--neon-cyan);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 .mode-btn.is-active {
-  background: rgba(0, 240, 255, 0.16);
-  border-color: var(--neon-cyan);
-  color: var(--neon-cyan);
+  background: rgba(var(--accent-primary-rgb), 0.16);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
   font-weight: 600;
 }
 
@@ -336,7 +330,6 @@
   aspect-ratio: 16 / 9;
   background: #05070b;
   border: 1px solid var(--border-dim);
-  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -350,8 +343,8 @@
 }
 
 .gallery-stage.is-zoomable:hover {
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 18px rgba(0, 240, 255, 0.2);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 18px rgba(var(--accent-primary-rgb), 0.2);
 }
 
 .gallery-img,
@@ -383,7 +376,6 @@
   min-width: 0;
   background: var(--bg-panel);
   border: 1px solid var(--border-dim);
-  border-radius: var(--radius-md);
   padding: 1rem 1.15rem;
   max-height: 540px;
   overflow-y: auto;
@@ -392,7 +384,7 @@
 .notes-header {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--neon-amber);
+  color: var(--accent-tertiary);
   padding-bottom: 0.6rem;
   margin-bottom: 0.85rem;
   border-bottom: 1px solid var(--border-dim);
@@ -405,8 +397,8 @@
   margin: 1rem 0 0.45rem;
   border: none;
   padding: 0;
-  color: var(--neon-cyan);
-  text-shadow: 0 0 8px rgba(0, 240, 255, 0.35);
+  color: var(--accent-primary);
+  text-shadow: 0 0 8px rgba(var(--accent-primary-rgb), 0.35);
 }
 
 .notes-content h2::before {
@@ -427,8 +419,8 @@
 .notes-content blockquote {
   margin: 0.75rem 0;
   padding: 0.55rem 0.9rem;
-  border-left: 3px solid var(--neon-pink);
-  background: rgba(255, 42, 109, 0.1);
+  border-left: 3px solid var(--accent-secondary);
+  background: rgba(var(--accent-secondary-rgb), 0.1);
   color: var(--text-secondary);
 }
 
@@ -460,9 +452,8 @@
   width: min(96vw, 1520px);
   max-height: 92vh;
   background: var(--bg-terminal);
-  border: 1px solid var(--neon-cyan);
-  border-radius: var(--radius-md);
-  box-shadow: 0 0 40px rgba(0, 240, 255, 0.25);
+  border: 1px solid var(--accent-primary);
+  box-shadow: 0 0 40px rgba(var(--accent-primary-rgb), 0.25);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -482,7 +473,7 @@
 .lightbox-caption {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--neon-cyan);
+  color: var(--accent-primary);
 }
 
 .lightbox-controls {
@@ -511,7 +502,8 @@
   border: 1px solid var(--border-dim);
 }
 
-/* ---------- >1600px Slim Tall Columns & Mobile Padding ---------- */
+/* ---------- >1600px Sleek Columns ---------- */
+/* I dont get where I made the project tabs long columns*/
 @media (min-width: 1600px) {
   .projects-deck {
     display: flex;
@@ -524,7 +516,7 @@
     flex: 0 0 auto;
     flex-wrap: nowrap;
     align-items: stretch;
-    gap: 0.75rem;
+    gap: 0.65rem;
     margin-bottom: 0;
   }
 
@@ -535,41 +527,64 @@
     transition: flex-basis 0.25s ease, width 0.25s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .project-tab:hover {
-    width: 150px;
-    flex-basis: 150px;
-    transform: none;
+  .project-tab:hover,
+  .project-tab.is-active {
+    width: 136px;
+    flex-basis: 136px;
+  }
+
+  .project-tab .tab-spine {
+    display: none;
   }
 
   .project-tab .tab-card-body {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: auto;
   }
 
-  .project-tab:not(.is-active) .tab-thumb-wrap {
-    flex: 1 1 auto;
+  /* 1) Number + 2) Title stacked at top */
+  .project-tab .tab-meta {
+    order: -1;
+    padding: 0.7rem 0.7rem 0.6rem;
+    gap: 0.2rem;
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .project-tab .tab-title {
+    font-size: 0.98rem;
+    line-height: 1.2;
+  }
+
+  .project-tab .tab-title::before {
+    content: attr(data-slot);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--accent-secondary);
+    margin-bottom: 0.15rem;
+  }
+
+  .project-tab .tab-role,
+  .project-tab .tab-hook {
+    display: none;
+  }
+
+  /* 3) Fixed aspect & fixed height image below title */
+  .project-tab .tab-thumb-wrap {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 76px;
     aspect-ratio: auto;
-    min-height: 320px;
+    min-height: 76px;
+    max-height: 76px;
+    border-bottom: none;
   }
 
   .project-tab .tab-thumb {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
-  }
-
-  .project-tab:not(.is-active) .tab-hook {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .project-tab.is-active {
-    width: 260px;
-    flex-basis: 260px;
   }
 
   .project-viewer {
@@ -577,8 +592,46 @@
     min-width: 0;
   }
 }
+/* ---------- Compact Horizontal Mobile Strip (< 900px) ---------- */
+@media (max-width: 899px) {
+  .project-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
 
-@media (max-width: 680px) {
+  .project-tab {
+    flex: 0 0 210px;
+    scroll-snap-align: start;
+    --cut-tl: 10px;
+    --cut-br: 18px;
+  }
+
+  .project-tab:hover {
+    transform: none;
+  }
+
+  .tab-thumb-wrap {
+    aspect-ratio: 16 / 7;
+  }
+
+  .tab-meta {
+    padding: 0.65rem 0.8rem 0.75rem;
+    gap: 0.2rem;
+  }
+
+  .tab-title {
+    font-size: 1rem;
+  }
+
+  .tab-hook {
+    display: none;
+  }
+
   .project-viewer {
     padding: 1rem;
   }

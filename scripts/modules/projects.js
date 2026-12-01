@@ -4,6 +4,7 @@ export function createProjectsController(projects) {
     const tabsEl = document.getElementById("projectTabs");
     const viewerEl = document.getElementById("projectViewer");
 
+    // Controller state: active project, gallery tab, slide index, skill-highlighted IDs, and title scramble timer
     let activeProjectId = projects[0]?.id || null;
     let galleryCategory = "screenshots"; // "screenshots" | "techshots"
     let imageIndex = 0;
@@ -11,7 +12,7 @@ export function createProjectsController(projects) {
     let shuffleTimer = null;
     const markdownCache = new Map();
 
-    // Ensure a shared wrapper exists around #projectTabs and #projectViewer for >1600px blade layout
+    // Wrap #projectTabs and #projectViewer in .projects-deck so >1600px viewports can place them side-by-side
     if (tabsEl && viewerEl && tabsEl.parentElement === viewerEl.parentElement && !tabsEl.parentElement.classList.contains("projects-deck")) {
         const deck = document.createElement("div");
         deck.className = "projects-deck";
@@ -20,7 +21,7 @@ export function createProjectsController(projects) {
         deck.appendChild(viewerEl);
     }
 
-    // Create reusable Lightbox modal once
+    // Create the fullscreen lightbox modal once and wire keyboard + button controls
     let lightboxEl = document.getElementById("mediaLightbox");
     if (!lightboxEl) {
         lightboxEl = document.createElement("div");
@@ -48,10 +49,12 @@ export function createProjectsController(projects) {
         `;
         document.body.appendChild(lightboxEl);
 
+        // Close when clicking the backdrop or CLOSE button
         lightboxEl.querySelectorAll("[data-close-lightbox]").forEach((el) => {
             el.addEventListener("click", () => closeLightbox());
         });
 
+        // Keyboard shortcuts while the lightbox is open
         document.addEventListener("keydown", (e) => {
             if (lightboxEl.hidden) return;
             if (e.key === "Escape") closeLightbox();
@@ -65,6 +68,7 @@ export function createProjectsController(projects) {
 
     const getProject = (id) => projects.find((p) => p.id === id) || projects[0] || null;
 
+    // Keep lightbox image, path caption, and counter in sync with active media item
     const syncLightboxContent = () => {
         const project = getProject(activeProjectId);
         const mediaList = Array.isArray(project?.[galleryCategory]) ? project[galleryCategory] : [];
@@ -93,6 +97,7 @@ export function createProjectsController(projects) {
         document.body.style.overflow = "";
     };
 
+    // Step through media in the lightbox and keep the inline gallery stage aligned
     const stepLightbox = (delta) => {
         const project = getProject(activeProjectId);
         const mediaList = Array.isArray(project?.[galleryCategory]) ? project[galleryCategory] : [];
@@ -102,6 +107,7 @@ export function createProjectsController(projects) {
         syncLightboxContent();
     };
 
+    // Build all project tab buttons (both slim vertical spine for >1600px and card body for standard/mobile)
     const renderTabs = () => {
         if (!tabsEl) return;
         tabsEl.innerHTML = "";
@@ -134,24 +140,31 @@ export function createProjectsController(projects) {
                         <span class="tab-thumb-fallback">[ NO_THUMB ]</span>
                     </div>
                     <div class="tab-meta">
-                        <div class="tab-title">${escapeHTML(project.title)}</div>
+                        <div class="tab-title" data-slot="[${slotCode}]">${escapeHTML(project.title)}</div>
                         <div class="tab-role">${escapeHTML(project.role)}</div>
                         <p class="tab-hook">${escapeHTML(project.hook)}</p>
                     </div>
                 </div>
             `;
 
+            // Swap broken thumbnail images for the fallback text label
             const img = tab.querySelector("img");
             img?.addEventListener("error", () => {
                 tab.querySelector(".tab-thumb-wrap")?.classList.add("is-missing");
                 img.remove();
             });
 
-            tab.addEventListener("click", () => selectProject(project.id, true));
+            // Select project, keep clicked tab centered in the mobile horizontal strip, and bring viewer into view on mobile
+            tab.addEventListener("click", () => {
+                selectProject(project.id, true);
+                tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+            });
+
             tabsEl.appendChild(tab);
         });
     };
 
+    // Fetch and cache project markdown notes; show a helpful notice when opened via file://
     const loadMarkdown = async (notesFile) => {
         if (!notesFile) return "*No contribution notes file specified.*";
         if (markdownCache.has(notesFile)) return markdownCache.get(notesFile);
@@ -167,6 +180,7 @@ export function createProjectsController(projects) {
         }
     };
 
+    // Render the active project dossier: header/links, media gallery + pager, and markdown notes
     const renderViewer = async (project) => {
         if (!viewerEl || !project) return;
 
@@ -224,6 +238,7 @@ export function createProjectsController(projects) {
             </div>
         `;
 
+        // Handle missing/broken image files gracefully without breaking the rest of the viewer
         const stageImg = viewerEl.querySelector(".gallery-img");
         stageImg?.addEventListener("error", (e) => {
             const box = document.createElement("div");
@@ -235,6 +250,7 @@ export function createProjectsController(projects) {
         stageImg?.addEventListener("click", () => openLightbox());
         document.getElementById("expandShotBtn")?.addEventListener("click", () => openLightbox());
 
+        // Switch between Screenshots and Techshots and reset index to 0
         viewerEl.querySelectorAll(".mode-btn").forEach((btn) => {
             btn.addEventListener("click", () => {
                 galleryCategory = btn.dataset.mode;
@@ -243,6 +259,7 @@ export function createProjectsController(projects) {
             });
         });
 
+        // Previous / Next gallery slide buttons
         document.getElementById("prevShotBtn")?.addEventListener("click", () => {
             if (!mediaList.length) return;
             imageIndex = (imageIndex - 1 + mediaList.length) % mediaList.length;
@@ -255,6 +272,7 @@ export function createProjectsController(projects) {
             renderViewer(project);
         });
 
+        // Populate markdown notes only if this project is still active when the fetch resolves
         const notesEl = document.getElementById("notesContent");
         const rawMd = await loadMarkdown(project.notesFile);
         if (notesEl && activeProjectId === project.id) {
@@ -262,6 +280,7 @@ export function createProjectsController(projects) {
         }
     };
 
+    // Brief glyph-scramble reveal on the dossier title when switching projects
     const runShuffle = (project) => {
         if (shuffleTimer !== null) window.clearInterval(shuffleTimer);
         const glyphs = "01X#/\\[]<>_";

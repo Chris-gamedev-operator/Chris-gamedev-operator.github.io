@@ -40,7 +40,7 @@ PORTFOLIO_DATA.identityRoles = [
     },
 
     {
-        text: "a gamer",
+        text: "a Gamer",
         targetType: "personal",
         targetId: "gamer-lens",
         note: "Years of playing across genres give an immediate feel for pacing, responsiveness, telegraphing, and what breaks immersion."
