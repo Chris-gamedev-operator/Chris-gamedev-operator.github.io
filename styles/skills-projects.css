@@ -521,112 +521,75 @@
   border: 1px solid var(--border-dim);
 }
 
-/* ---------- >1600px Sleek Columns ---------- */
-@media (min-width: 1600px) {
+/* Integrated Sub-Nav Bar Docked to Top of Dossier */
+@media (min-width: 900px) {
   .projects-deck {
-    display: flex;
-    align-items: stretch;
-    gap: 0.85rem;
-    min-height: 580px;
+    display: block;
   }
 
   .project-tabs {
-    flex: 0 0 auto;
+    display: flex;
     flex-wrap: nowrap;
-    align-items: stretch;
-    gap: 0.5rem;
+    gap: 0.4rem;
     margin-bottom: 0;
   }
 
   .project-tab {
-    flex: 0 0 54px;
-    width: 54px;
-    min-height: 580px;
+    flex: 1 1 0;
+    min-width: 0;
     --cut-tl: 10px;
-    --cut-br: 16px;
-    transition: flex-basis 0.24s ease, width 0.24s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    --cut-br: 0px;
+    border-bottom: none;
+    background: var(--bg-panel);
   }
 
-  .project-tab:not(.is-active):not(:hover) .tab-spine {
+  .project-tab:hover {
+    transform: none;
+  }
+
+  .project-tab.is-active {
+    background: var(--bg-terminal);
+    box-shadow: none;
+  }
+
+  .project-tab .tab-spine {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    height: 100%;
-    padding: 1rem 0.35rem;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.75rem 0.9rem;
     font-family: var(--font-mono);
   }
 
-  .project-tab:not(.is-active):not(:hover) .spine-index {
+  .project-tab .spine-index {
     font-size: 0.82rem;
     color: var(--accent-tertiary);
   }
 
-  .project-tab:not(.is-active):not(:hover) .spine-title {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
+  .project-tab .spine-title {
     font-family: var(--font-display);
-    font-size: 1rem;
-    letter-spacing: 0.08em;
-    color: var(--text-secondary);
+    font-size: 1.02rem;
+    color: #ffffff;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-height: 380px;
   }
 
-  .project-tab:not(.is-active):not(:hover) .spine-status {
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
+  .project-tab.is-active .spine-title {
+    color: var(--accent-tertiary);
   }
 
-  .project-tab:not(.is-active):not(:hover) .tab-card-body {
+  .project-tab .spine-status,
+  .project-tab .tab-card-body {
     display: none;
   }
 
-  .project-tab:hover,
-  .project-tab.is-active {
-    flex: 0 0 275px;
-    width: 275px;
-    transform: none;
-    --cut-tl: 16px;
-    --cut-br: 28px;
-  }
-
-  .project-tab:hover .tab-spine,
-  .project-tab.is-active .tab-spine {
-    display: none;
-  }
-
-  .project-tab:hover .tab-card-body,
-  .project-tab.is-active .tab-card-body {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-
-  .project-tab .tab-thumb-wrap {
-    aspect-ratio: 16 / 9;
-    flex: 0 0 auto;
-  }
-
-  .project-tab .tab-meta {
-    padding: 0.9rem 1rem 1rem;
-    gap: 0.35rem;
-  }
-
-  .project-tab .tab-hook-chips {
-    display: flex;
-  }
-
+  /* Dock the viewer flush beneath the active sub-nav bar */
   .project-viewer {
-    flex: 1 1 auto;
-    min-width: 0;
+    --cut-tl: 0px;
+    --cut-br: 36px;
   }
 }
-
 /* ---------- Compact Horizontal Mobile Strip (< 900px) ---------- */
 @media (max-width: 899px) {
   .project-tabs {
