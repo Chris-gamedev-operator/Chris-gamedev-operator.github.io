@@ -39,7 +39,7 @@ export function initNavigation() {
         if(window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
             activeId = sections[sections.length -1].id;
         }
-        
+        document.body.dataset.activeSection = activeId;
         navLinks.forEach((link) => {
             const matches = link.getAttribute("href") === `#${activeId}` ;
             link.classList.toggle("is-active", matches);
