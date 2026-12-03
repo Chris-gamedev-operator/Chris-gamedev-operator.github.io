@@ -11,7 +11,11 @@ PORTFOLIO_DATA.projects = [
         id: "space7",
         title: "Space7",
         role: "Project & Programming Lead",
-        hook: "Exploration-to-building mode switching and real-time spatial placement validation in Unity.",
+        hook: [
+            "Explore/Build Mode Switch",
+            "Real-Time Spatial Validation",
+            "Unity C# Systems"
+        ],
         repoUrl: "https://github.com/Chris-gamedev-operator/SpaceY7",
         notesFile: "./data/space7.md",
         thumb: "./media/img/space7/Thumb.png",
@@ -38,7 +42,11 @@ PORTFOLIO_DATA.projects = [
         id: "towerup",
         title: "TowerUp",
         role: "Solo Developer",
-        hook: "Physics-driven wallrunning and climbing, custom C# state machine, and a Blender-style ArrayModifier editor tool.",
+        hook: [
+            "Physics Wallrun & Climb",
+            "Custom C# State Machine",
+            "Blender-Style Array Tool"
+        ],
         repoUrl: "https://github.com/Chris-gamedev-operator/TowerUp",
         notesFile: "./data/towerup.md",
         thumb: "./media/img/towerup/Thumb.png",
@@ -59,7 +67,11 @@ PORTFOLIO_DATA.projects = [
         id: "canary-grave",
         title: "Destroy the System (Canary Grave)",
         role: "Systems & AI Programmer (Game Jam)",
-        hook: "Enemy state machine, object pooling, SFX integration, and character/animator pipeline coordination.",
+        hook: [
+            "Enemy AI State Machine",
+            "Object Pooling",
+            "SFX & Animator Pipeline"
+        ],
         repoUrl: "https://github.com/Keradean/Destroy-the-System",
         itchUrl: "https://panpoleon.itch.io/canarygrave",
         notesFile: "./data/canary-grave.md",
@@ -88,7 +100,11 @@ PORTFOLIO_DATA.projects = [
         id: "luzzbiteyear",
         title: "LuzzBiteyear",
         role: "Systems & Infrastructure Programmer",
-        hook: "ScriptableObject event architecture, object pooling, audio/VFX hooks, and team package/model integration.",
+        hook: [
+            "ScriptableObject Events",
+            "Object Pooling",
+            "Audio / VFX & Model Hooks"
+        ],
         repoUrl: "https://github.com/PenguPixel/LuzzBiteyear_Game",
         notesFile: "./data/luzzbiteyear.md",
         thumb: "./media/img/luzzbiteyear/Thumb.png",

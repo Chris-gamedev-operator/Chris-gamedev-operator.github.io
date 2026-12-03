@@ -35,7 +35,7 @@ TEMPLATE: Project Entry
   id: "",            // kebab-case id matching media/img/<id>/
   title: "",         // display title
   role: "",          // role & ownership context
-  hook: "",          // 1-2 sentence hook for the tab display
+  hook: [""],          // 1-2 sentence hook for the tab display, OR bullet points to discplay like chips. cleaner visual, less clutter
   repoUrl: "",       // GitHub repository URL
   itchUrl: "",       // optional itch.io URL (omit or leave "" if unused)
   notesFile: "",     // path to ./data/<project>.md

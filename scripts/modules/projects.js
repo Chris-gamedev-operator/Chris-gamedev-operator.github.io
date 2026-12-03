@@ -127,6 +127,15 @@ export function createProjectsController(projects) {
             tab.setAttribute("aria-selected", String(isActive));
 
             const slotCode = String(idx + 1).padStart(2, "0");
+            const hookItems = Array.isArray(project.hooks)
+                ? project.hooks
+                : project.hook
+                    ? [project.hook]
+                    : [];
+
+            const hooksMarkup = hookItems.length
+                ? `<ul class="tab-hook-chips">${hookItems.map((h) => `<li>${escapeHTML(h)}</li>`).join("")}</ul>`
+                : "";
 
             tab.innerHTML = `
                 <div class="tab-spine" aria-hidden="true">
@@ -140,9 +149,9 @@ export function createProjectsController(projects) {
                         <span class="tab-thumb-fallback">[ NO_THUMB ]</span>
                     </div>
                     <div class="tab-meta">
-                        <div class="tab-title" data-slot="[${slotCode}]">${escapeHTML(project.title)}</div>
+                        <div class="tab-title">${escapeHTML(project.title)}</div>
                         <div class="tab-role">${escapeHTML(project.role)}</div>
-                        <p class="tab-hook">${escapeHTML(project.hook)}</p>
+                        ${hooksMarkup}
                     </div>
                 </div>
             `;
