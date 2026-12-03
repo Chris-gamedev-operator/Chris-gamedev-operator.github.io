@@ -6,34 +6,28 @@
 #about,
 body[data-active-section="about"] {
   --section-accent: var(--accent-primary);
-  --section-accent-rgb: var(--accent-primary-rgb);
 }
 
 #skills,
 body[data-active-section="skills"] {
   --section-accent: var(--accent-secondary);
-  --section-accent-rgb: var(--accent-secondary-rgb);
 }
 
 #projects,
 body[data-active-section="projects"] {
   --section-accent: var(--accent-tertiary);
-  --section-accent-rgb: var(--accent-tertiary-rgb);
 }
 
 .local-link[href="#about"] {
   --link-accent: var(--accent-primary);
-  --link-accent-rgb: var(--accent-primary-rgb);
 }
 
 .local-link[href="#skills"] {
   --link-accent: var(--accent-secondary);
-  --link-accent-rgb: var(--accent-secondary-rgb);
 }
 
 .local-link[href="#projects"] {
   --link-accent: var(--accent-tertiary);
-  --link-accent-rgb: var(--accent-tertiary-rgb);
 }
 
 /* ---------- Header & Navigation ---------- */
@@ -49,7 +43,7 @@ body[data-active-section="projects"] {
   padding: 1.35rem 1.5rem;
   background: rgba(7, 10, 16, 0.93);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(var(--section-accent-rgb), 0.38);
+  border-bottom: 1px solid color-mix(in srgb, var(--section-accent) 38%, transparent);
   box-shadow: 0 6px 28px rgba(0, 0, 0, 0.6);
   transition: padding 0.22s ease, border-color 0.25s ease;
 }
@@ -68,8 +62,8 @@ body[data-active-section="projects"] {
   font-size: clamp(2.1rem, 4.2vw, 3.35rem);
   color: #ffffff;
   text-shadow:
-    0 0 14px rgba(var(--accent-primary-rgb), 0.58),
-    0 0 28px rgba(var(--accent-primary-rgb), 0.22);
+    0 0 14px color-mix(in srgb, var(--accent-primary) 58%, transparent),
+    0 0 28px color-mix(in srgb, var(--accent-primary) 22%, transparent);
   transition: transform 0.22s ease, font-size 0.22s ease;
 }
 
@@ -90,9 +84,9 @@ body[data-active-section="projects"] {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--section-accent);
-  background: rgba(var(--section-accent-rgb), 0.12);
-  border: 1px solid rgba(var(--section-accent-rgb), 0.55);
-  box-shadow: 0 0 12px rgba(var(--section-accent-rgb), 0.18);
+  background: color-mix(in srgb, var(--section-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--section-accent) 55%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--section-accent) 18%, transparent);
   padding: 0.22rem 0.65rem;
   text-transform: uppercase;
   transition: color 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
@@ -121,7 +115,6 @@ body[data-active-section="projects"] {
 
 .local-link {
   --link-accent: var(--accent-primary);
-  --link-accent-rgb: var(--accent-primary-rgb);
 
   font-family: var(--font-display);
   font-size: 1rem;
@@ -135,9 +128,9 @@ body[data-active-section="projects"] {
 .local-link:hover,
 .local-link.is-active {
   color: #ffffff;
-  background: rgba(var(--link-accent-rgb), 0.14);
+  background: color-mix(in srgb, var(--link-accent) 14%, transparent);
   border-color: var(--link-accent);
-  text-shadow: 0 0 10px rgba(var(--link-accent-rgb), 0.65);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--link-accent) 65%, transparent);
 }
 
 /* ---------- Main Container & Framed Section Panels ---------- */
@@ -159,7 +152,7 @@ body[data-active-section="projects"] {
   border-left: 4px solid var(--section-accent);
   box-shadow:
     0 16px 44px rgba(0, 0, 0, 0.55),
-    0 0 24px rgba(var(--section-accent-rgb), 0.14);
+    0 0 24px color-mix(in srgb, var(--section-accent) 14%, transparent);
 }
 
 .panel-header {
@@ -170,10 +163,10 @@ body[data-active-section="projects"] {
   color: #ffffff;
   padding-bottom: 0.55rem;
   margin-bottom: 1.15rem;
-  border-bottom: 1px solid rgba(var(--section-accent-rgb), 0.45);
+  border-bottom: 1px solid color-mix(in srgb, var(--section-accent) 45%, transparent);
   text-shadow:
-    0 0 10px rgba(var(--section-accent-rgb), 0.4),
-    0 0 22px rgba(var(--section-accent-rgb), 0.16);
+    0 0 10px color-mix(in srgb, var(--section-accent) 40%, transparent),
+    0 0 22px color-mix(in srgb, var(--section-accent) 16%, transparent);
 }
 
 .subtitle,
@@ -197,7 +190,7 @@ body[data-active-section="projects"] {
   border-left: 4px solid var(--accent-primary);
   box-shadow:
     0 16px 44px rgba(0, 0, 0, 0.55),
-    0 0 24px rgba(var(--accent-primary-rgb), 0.14);
+    0 0 24px color-mix(in srgb, var(--accent-primary) 14%, transparent);
 }
 
 #about h1 {
@@ -205,8 +198,8 @@ body[data-active-section="projects"] {
   line-height: 1.25;
   margin-bottom: 0.25rem;
   text-shadow:
-    0 0 16px rgba(var(--accent-primary-rgb), 0.35),
-    0 0 36px rgba(var(--accent-primary-rgb), 0.14);
+    0 0 16px color-mix(in srgb, var(--accent-primary) 35%, transparent),
+    0 0 36px color-mix(in srgb, var(--accent-primary) 14%, transparent);
 }
 
 /* ---------- Footer ---------- */
@@ -218,7 +211,7 @@ body[data-active-section="projects"] {
   gap: 1.15rem;
   padding: 2rem 1.5rem;
   text-align: center;
-  border-top: 1px solid rgba(var(--accent-primary-rgb), 0.28);
+  border-top: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
   background: rgba(7, 10, 16, 0.94);
 }
 
@@ -243,8 +236,8 @@ body[data-active-section="projects"] {
 }
 
 .footer-links a:hover {
-  border-color: rgba(var(--accent-primary-rgb), 0.45);
-  background: rgba(var(--accent-primary-rgb), 0.08);
+  border-color: color-mix(in srgb, var(--accent-primary) 45%, transparent);
+  background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
 }
 
 .footer-links svg {

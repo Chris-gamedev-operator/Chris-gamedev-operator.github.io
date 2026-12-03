@@ -2,7 +2,7 @@
    PROJECTS & SKILLS — Color-coded matrix, docked sub-nav & dossier
    ========================================================================== */
 
-/* ---------- Skills Matrix (--accent-secondary / Green) ---------- */
+/* ---------- Skills Matrix (--accent-secondary) ---------- */
 .skills-groups {
   display: flex;
   flex-wrap: wrap;
@@ -13,7 +13,7 @@
 .skill-group {
   flex: 1 1 320px;
   background: var(--bg-panel);
-  border: 1px solid rgba(var(--accent-secondary-rgb), 0.26);
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 26%, transparent);
   padding: 1.25rem;
 }
 
@@ -22,7 +22,7 @@
   color: var(--accent-secondary);
   text-transform: uppercase;
   margin-bottom: 0.85rem;
-  text-shadow: 0 0 10px rgba(var(--accent-secondary-rgb), 0.35);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--accent-secondary) 35%, transparent);
 }
 
 .skill-chips {
@@ -48,15 +48,15 @@
 }
 
 .skill-chip.is-active {
-  background: rgba(var(--accent-secondary-rgb), 0.16);
+  background: color-mix(in srgb, var(--accent-secondary) 16%, transparent);
   border-color: var(--accent-secondary);
   color: #ffffff;
-  box-shadow: 0 0 14px rgba(var(--accent-secondary-rgb), 0.25);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent-secondary) 25%, transparent);
 }
 
 .skill-detail-box:not(:empty) {
   background: var(--bg-panel-elevated);
-  border: 1px solid rgba(var(--accent-secondary-rgb), 0.5);
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 50%, transparent);
   border-left: 4px solid var(--accent-secondary);
   padding: 1.2rem 1.35rem;
 }
@@ -66,7 +66,7 @@
   font-size: 1.2rem;
   color: var(--accent-secondary);
   margin-bottom: 0.35rem;
-  text-shadow: 0 0 10px rgba(var(--accent-secondary-rgb), 0.35);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--accent-secondary) 35%, transparent);
 }
 
 .detail-projects {
@@ -83,9 +83,9 @@
   font-family: var(--font-mono);
   font-size: 0.84rem;
   padding: 0.32rem 0.7rem;
-  background: rgba(var(--accent-tertiary-rgb), 0.14);
+  background: color-mix(in srgb, var(--accent-tertiary) 14%, transparent);
   color: var(--accent-tertiary);
-  border: 1px solid rgba(var(--accent-tertiary-rgb), 0.55);
+  border: 1px solid color-mix(in srgb, var(--accent-tertiary) 55%, transparent);
   cursor: pointer;
 }
 
@@ -120,13 +120,13 @@
 }
 
 .project-tab:hover {
-  border-color: rgba(var(--accent-tertiary-rgb), 0.65);
+  border-color: color-mix(in srgb, var(--accent-tertiary) 65%, transparent);
   background: var(--bg-panel-elevated);
 }
 
 .project-tab.is-active {
   background: var(--bg-terminal);
-  border-color: rgba(var(--accent-tertiary-rgb), 0.65);
+  border-color: color-mix(in srgb, var(--accent-tertiary) 65%, transparent);
 }
 
 .project-tab.is-highlighted:not(.is-active) {
@@ -157,7 +157,7 @@
 /* ---------- Active Project Dossier Viewer ---------- */
 .project-viewer {
   background: var(--bg-terminal);
-  border: 1px solid rgba(var(--accent-tertiary-rgb), 0.65);
+  border: 1px solid color-mix(in srgb, var(--accent-tertiary) 65%, transparent);
   padding: 1.5rem;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
   --cut-tl: 0px;
@@ -185,7 +185,7 @@
   margin: 0;
   line-height: 1.2;
   color: var(--accent-tertiary);
-  text-shadow: 0 0 12px rgba(var(--accent-tertiary-rgb), 0.4);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent-tertiary) 40%, transparent);
 }
 
 .viewer-links {
@@ -200,15 +200,15 @@
   font-size: 0.8rem;
   line-height: 1.2;
   padding: 0.3rem 0.68rem;
-  background: rgba(var(--accent-primary-rgb), 0.1);
-  border: 1px solid rgba(var(--accent-primary-rgb), 0.5);
+  background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 50%, transparent);
   color: var(--accent-primary);
   text-decoration: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .viewer-link:hover {
-  background: rgba(var(--accent-primary-rgb), 0.2);
+  background: color-mix(in srgb, var(--accent-primary) 20%, transparent);
   border-color: var(--accent-primary);
   color: #ffffff;
 }
@@ -241,9 +241,9 @@
   font-size: 0.8rem;
   line-height: 1.2;
   padding: 0.3rem 0.65rem;
-  background: rgba(var(--accent-primary-rgb), 0.1);
+  background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
   color: var(--accent-primary);
-  border: 1px solid rgba(var(--accent-primary-rgb), 0.45);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 45%, transparent);
   white-space: nowrap;
 }
 
@@ -298,7 +298,7 @@
 }
 
 .mode-btn.is-active {
-  background: rgba(var(--accent-primary-rgb), 0.16);
+  background: color-mix(in srgb, var(--accent-primary) 16%, transparent);
   border-color: var(--accent-primary);
   color: var(--accent-primary);
   font-weight: 600;
@@ -336,7 +336,7 @@
 
 .gallery-stage.is-zoomable:hover {
   border-color: var(--accent-primary);
-  box-shadow: 0 0 18px rgba(var(--accent-primary-rgb), 0.2);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent-primary) 20%, transparent);
 }
 
 .gallery-img,
@@ -390,7 +390,7 @@
   border: none;
   padding: 0;
   color: var(--accent-primary);
-  text-shadow: 0 0 8px rgba(var(--accent-primary-rgb), 0.35);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--accent-primary) 35%, transparent);
 }
 
 .notes-content h2::before {
@@ -412,7 +412,7 @@
   margin: 0.75rem 0;
   padding: 0.55rem 0.9rem;
   border-left: 3px solid var(--accent-secondary);
-  background: rgba(var(--accent-secondary-rgb), 0.1);
+  background: color-mix(in srgb, var(--accent-secondary) 10%, transparent);
   color: var(--text-secondary);
 }
 
@@ -445,7 +445,7 @@
   max-height: 92vh;
   background: var(--bg-terminal);
   border: 1px solid var(--accent-primary);
-  box-shadow: 0 0 40px rgba(var(--accent-primary-rgb), 0.25);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent-primary) 25%, transparent);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -512,7 +512,7 @@
   }
 
   .project-tab.is-active {
-    border-bottom-color: rgba(var(--accent-tertiary-rgb), 0.65);
+    border-bottom-color: color-mix(in srgb, var(--accent-tertiary) 65%, transparent);
   }
 
   .project-viewer {

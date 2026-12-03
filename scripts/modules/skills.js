@@ -27,6 +27,7 @@ export function createSkillsController(skillGroups, projects, { onHighlightChang
 
             (group.items || []).forEach((item) => {
                 const btn = document.createElement("button");
+                btn.type = "button";
                 btn.className = `skill-chip ${activeSkillId === item.id ? "is-active" : ""}`;
                 btn.textContent = item.label ;
                 btn.addEventListener("click" , () => selectSkill(item.id, false));

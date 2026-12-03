@@ -14,19 +14,13 @@
   --text-secondary: #cad8ed;
   --text-muted: #92a6c4;
 
-  /*accent colors / edit here to re-theme globally */
+  /* Accent colors / edit here to re-theme globally */
   --accent-primary: #00f0ff;
-  --accent-primary-rgb: 0, 240, 255;
-
-  --accent-secondary: #05ffa1;
-  --accent-secondary-rgb: 5, 255, 161;
-
+  --accent-secondary: #ff4d6d;
   --accent-tertiary: #ffbe0b;
-  --accent-tertiary-rgb: 255, 190, 11;
 
   /* Active section accent defaults (overridden per section & on body) */
   --section-accent: var(--accent-primary);
-  --section-accent-rgb: var(--accent-primary-rgb);
   --border-active: var(--accent-primary);
 
   --font-display: "Share Tech Mono", "Source Code Pro", monospace;
@@ -59,8 +53,8 @@ body {
   min-height: 100vh;
   background-color: var(--bg-void);
   background-image:
-    radial-gradient(circle at 15% 12%, rgba(var(--accent-primary-rgb), 0.09), transparent 42%),
-    radial-gradient(circle at 85% 24%, rgba(var(--accent-secondary-rgb), 0.07), transparent 44%),
+    radial-gradient(circle at 15% 12%, color-mix(in srgb, var(--accent-primary) 9%, transparent), transparent 42%),
+    radial-gradient(circle at 85% 24%, color-mix(in srgb, var(--accent-secondary) 7%, transparent), transparent 44%),
     linear-gradient(rgba(22, 33, 52, 0.32) 1px, transparent 1px),
     linear-gradient(90deg, rgba(22, 33, 52, 0.32) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
@@ -89,23 +83,23 @@ a {
 
 a:hover {
   color: #9bf9ff;
-  text-shadow: 0 0 10px rgba(var(--accent-primary-rgb), 0.55);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary) 55%, transparent);
 }
 
 code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  background: rgba(var(--accent-primary-rgb), 0.1);
+  background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
   color: #82f9ff;
   padding: 0.15em 0.42em;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(var(--accent-primary-rgb), 0.25);
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
 }
 
 /* Neon scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(var(--accent-primary-rgb), 0.65) var(--bg-terminal);
+  scrollbar-color: color-mix(in srgb, var(--accent-primary) 65%, transparent) var(--bg-terminal);
 }
 
 *::-webkit-scrollbar {
@@ -121,8 +115,8 @@ code {
 *::-webkit-scrollbar-thumb {
   background: linear-gradient(
     180deg,
-    rgba(var(--accent-primary-rgb), 0.78),
-    rgba(var(--accent-primary-rgb), 0.45)
+    color-mix(in srgb, var(--accent-primary) 78%, transparent),
+    color-mix(in srgb, var(--accent-primary) 45%, transparent)
   );
   border-radius: 999px;
   border: 2px solid var(--bg-terminal);
@@ -130,7 +124,7 @@ code {
 
 *::-webkit-scrollbar-thumb:hover {
   background: var(--accent-primary);
-  box-shadow: 0 0 10px rgba(var(--accent-primary-rgb), 0.65);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-primary) 65%, transparent);
 }
 
 /* Lit headlines (tinted by the enclosing section's --section-accent) */
@@ -149,10 +143,10 @@ h2 {
   gap: 0.7rem;
   padding-bottom: 0.65rem;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(var(--section-accent-rgb), 0.38);
+  border-bottom: 1px solid color-mix(in srgb, var(--section-accent) 38%, transparent);
   text-shadow:
-    0 0 10px rgba(var(--section-accent-rgb), 0.42),
-    0 0 24px rgba(var(--section-accent-rgb), 0.18);
+    0 0 10px color-mix(in srgb, var(--section-accent) 42%, transparent),
+    0 0 24px color-mix(in srgb, var(--section-accent) 18%, transparent);
 }
 
 h2::before {
@@ -160,8 +154,8 @@ h2::before {
   color: var(--section-accent);
   font-weight: 700;
   text-shadow:
-    0 0 10px rgba(var(--section-accent-rgb), 0.65),
-    0 0 22px rgba(var(--section-accent-rgb), 0.3);
+    0 0 10px color-mix(in srgb, var(--section-accent) 65%, transparent),
+    0 0 22px color-mix(in srgb, var(--section-accent) 30%, transparent);
 }
 
 /* ---------- Chamfered Plates (Top-Left + Deeper Bottom-Right) ---------- */
