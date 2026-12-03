@@ -18,7 +18,7 @@ PORTFOLIO_DATA.projects = [
         ],
         repoUrl: "https://github.com/Chris-gamedev-operator/SpaceY7",
         notesFile: "./data/space7.md",
-        thumb: "./media/img/space7/Thumb.png",
+//        thumb: "./media/img/space7/Thumb.png",
         screenshots: [
             "./media/img/space7/screenshots/S7_InEditor_01.png",
             "./media/img/space7/screenshots/S7_screenshot_01.png",
@@ -49,7 +49,7 @@ PORTFOLIO_DATA.projects = [
         ],
         repoUrl: "https://github.com/Chris-gamedev-operator/TowerUp",
         notesFile: "./data/towerup.md",
-        thumb: "./media/img/towerup/Thumb.png",
+//        thumb: "./media/img/towerup/Thumb.png",
         screenshots: [
             "./media/img/towerup/screenshots/TUp_screenshot_01.png",
             "./media/img/towerup/screenshots/TUp_screenshot_03.png",
@@ -65,7 +65,7 @@ PORTFOLIO_DATA.projects = [
 
     {
         id: "canary-grave",
-        title: "Destroy the System (Canary Grave)",
+        title: "Canary-Grave",
         role: "Systems & AI Programmer (Game Jam)",
         hook: [
             "Enemy AI State Machine",
@@ -75,7 +75,7 @@ PORTFOLIO_DATA.projects = [
         repoUrl: "https://github.com/Keradean/Destroy-the-System",
         itchUrl: "https://panpoleon.itch.io/canarygrave",
         notesFile: "./data/canary-grave.md",
-        thumb: "./media/img/canary-grave/Thumb.png",
+//        thumb: "./media/img/canary-grave/Thumb.png",
         screenshots: [
             "./media/img/canary-grave/screenshots/CG_InEditor_Boss_05.png",
             "./media/img/canary-grave/screenshots/CG_screenshot_01.png",
@@ -107,7 +107,7 @@ PORTFOLIO_DATA.projects = [
         ],
         repoUrl: "https://github.com/PenguPixel/LuzzBiteyear_Game",
         notesFile: "./data/luzzbiteyear.md",
-        thumb: "./media/img/luzzbiteyear/Thumb.png",
+//        thumb: "./media/img/luzzbiteyear/Thumb.png",
         screenshots: [
             "./media/img/luzzbiteyear/screenshots/LBY_Commentator_01.png",
             "./media/img/luzzbiteyear/screenshots/LBY_Encounter_InEditor_02.png",

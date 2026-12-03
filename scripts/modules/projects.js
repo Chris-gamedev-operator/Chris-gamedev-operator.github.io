@@ -107,7 +107,6 @@ export function createProjectsController(projects) {
         syncLightboxContent();
     };
 
-    // Build all project tab buttons (both slim vertical spine for >1600px and card body for standard/mobile)
     const renderTabs = () => {
         if (!tabsEl) return;
         tabsEl.innerHTML = "";
@@ -127,46 +126,11 @@ export function createProjectsController(projects) {
             tab.setAttribute("aria-selected", String(isActive));
 
             const slotCode = String(idx + 1).padStart(2, "0");
-            const hookItems = Array.isArray(project.hooks)
-                ? project.hooks
-                : project.hook
-                    ? [project.hook]
-                    : [];
 
-            const hooksMarkup = hookItems.length
-                ? `<ul class="tab-hook-chips">${hookItems.map((h) => `<li>${escapeHTML(h)}</li>`).join("")}</ul>`
-                : "";
+            tab.innerHTML = `<span class="tab-label"><span class="spine-index">[${slotCode}]</span> ${escapeHTML(project.title)}</span>`;
 
-            tab.innerHTML = `
-                <div class="tab-spine" aria-hidden="true">
-                    <span class="spine-index">[${slotCode}]</span>
-                    <span class="spine-title">${escapeHTML(project.title)}</span>
-                    <span class="spine-status">${isActive ? "ACTIVE" : "OPEN"}</span>
-                </div>
-                <div class="tab-card-body">
-                    <div class="tab-thumb-wrap">
-                        <img src="${escapeAttr(project.thumb)}" alt="${escapeAttr(project.title)} thumbnail" class="tab-thumb" loading="lazy" />
-                        <span class="tab-thumb-fallback">[ NO_THUMB ]</span>
-                    </div>
-                    <div class="tab-meta">
-                        <div class="tab-title">${escapeHTML(project.title)}</div>
-                        <div class="tab-role">${escapeHTML(project.role)}</div>
-                        ${hooksMarkup}
-                    </div>
-                </div>
-            `;
-
-            // Swap broken thumbnail images for the fallback text label
-            const img = tab.querySelector("img");
-            img?.addEventListener("error", () => {
-                tab.querySelector(".tab-thumb-wrap")?.classList.add("is-missing");
-                img.remove();
-            });
-
-            // Select project, keep clicked tab centered in the mobile horizontal strip, and bring viewer into view on mobile
             tab.addEventListener("click", () => {
                 selectProject(project.id, true);
-                tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
             });
 
             tabsEl.appendChild(tab);
@@ -196,18 +160,31 @@ export function createProjectsController(projects) {
         const mediaList = Array.isArray(project[galleryCategory]) ? project[galleryCategory] : [];
         if (imageIndex >= mediaList.length) imageIndex = 0;
         const currentImage = mediaList[imageIndex] || null;
+        const rawHooks = project.hooks ?? project.hook;
+        const hookItems = Array.isArray(rawHooks)
+            ? rawHooks.filter(Boolean)
+            : rawHooks
+                ? [rawHooks]
+                : [];
 
-        viewerEl.innerHTML = `
+        const hookChipsMarkup = hookItems.length
+            ? `<ul class="viewer-hook-chips" aria-label="Project highlights">${hookItems
+                .map((h) => `<li class="viewer-hook-chip">${escapeHTML(h)}</li>`)
+                .join("")}</ul>`
+            : "";
+
+            viewerEl.innerHTML = `
             <div class="viewer-top">
-                <div>
-                    <div class="viewer-kicker">// ACTIVE_PROJECT_DOSSIER</div>
+                <div class="viewer-title-row">
                     <h3 class="viewer-title">${escapeHTML(project.title)}</h3>
-                    <div class="viewer-role">${escapeHTML(project.role)}</div>
+                    <div class="viewer-links">
+                        ${project.repoUrl ? `<a href="${escapeAttr(project.repoUrl)}" target="_blank" rel="noopener" class="viewer-link">GitHub ↗</a>` : ""}
+                        ${project.itchUrl ? `<a href="${escapeAttr(project.itchUrl)}" target="_blank" rel="noopener" class="viewer-link">itch.io ↗</a>` : ""}
+                    </div>
                 </div>
-                <div class="viewer-actions">
-                    <a href="${escapeAttr(project.repoUrl)}" target="_blank" rel="noopener" class="viewer-link">GitHub Repo ↗</a>
-                    ${project.itchUrl ? `<a href="${escapeAttr(project.itchUrl)}" target="_blank" rel="noopener" class="viewer-link">itch.io Page ↗</a>` : ""}
-                    ${project.notesFile ? `<a href="${escapeAttr(project.notesFile)}" target="_blank" rel="noopener" class="viewer-link">Raw .md ↗</a>` : ""}
+                <div class="viewer-role-row">
+                    <div class="viewer-role">${escapeHTML(project.role)}</div>
+                    ${hookChipsMarkup}
                 </div>
             </div>
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PROJECTS & SKILLS — Color-coded matrix, horizontal mobile tabs & dossier
+   PROJECTS & SKILLS — Color-coded matrix, docked sub-nav & dossier
    ========================================================================== */
 
 /* ---------- Skills Matrix (--accent-secondary / Green) ---------- */
@@ -89,135 +89,69 @@
   cursor: pointer;
 }
 
-/* ---------- Project Tabs (--accent-tertiary / Yellow-Amber) ---------- */
+/* ---------- Project Tabs (Docked Sub-Nav Bar) ---------- */
+.projects-deck {
+  display: block;
+}
+
 .project-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  margin-bottom: 0;
 }
 
 .project-tab {
-  flex: 1 1 250px;
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
-  flex-direction: column;
-  text-align: left;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0.78rem 0.95rem;
   background: var(--bg-panel);
   border: 1px solid var(--border-dim);
-  padding: 0;
-  overflow: hidden;
+  border-bottom: none;
   color: var(--text-primary);
+  text-align: left;
   cursor: pointer;
-  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.tab-spine {
-  display: none;
-}
-
-.tab-card-body {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
+  --cut-tl: 10px;
+  --cut-br: 0px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .project-tab:hover {
-  transform: translateY(-3px);
   border-color: rgba(var(--accent-tertiary-rgb), 0.65);
+  background: var(--bg-panel-elevated);
 }
 
 .project-tab.is-active {
-  border-color: var(--accent-tertiary);
-  background: var(--bg-panel-elevated);
-  box-shadow:
-    0 0 0 1px var(--accent-tertiary),
-    0 10px 28px rgba(var(--accent-tertiary-rgb), 0.18);
+  background: var(--bg-terminal);
+  border-color: rgba(var(--accent-tertiary-rgb), 0.65);
 }
 
 .project-tab.is-highlighted:not(.is-active) {
   border-color: var(--accent-secondary);
-  box-shadow: 0 0 16px rgba(var(--accent-secondary-rgb), 0.25);
+  box-shadow: inset 0 2px 0 var(--accent-secondary);
 }
 
-.tab-thumb-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #06080d;
-  border-bottom: 1px solid var(--border-dim);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tab-thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.tab-thumb-fallback {
-  display: none;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.tab-thumb-wrap.is-missing .tab-thumb-fallback {
-  display: inline-block;
-}
-
-.tab-meta {
-  padding: 0.95rem 1rem 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.tab-title {
+.tab-label {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.04rem;
   color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.project-tab.is-active .tab-title {
-  color: var(--accent-tertiary);
-}
-
-.tab-role {
+.spine-index {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   color: var(--accent-tertiary);
-  opacity: 0.88;
-  text-transform: uppercase;
+  margin-right: 0.35rem;
 }
 
-.tab-hook-chips {
-  list-style: none;
-  margin: 0.35rem 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.tab-hook-chips li {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  line-height: 1.25;
-  padding: 0.22rem 0.5rem;
-  background: var(--bg-terminal);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-dim);
-}
-
-.project-tab.is-active .tab-hook-chips li,
-.project-tab:hover .tab-hook-chips li {
-  border-color: rgba(var(--accent-tertiary-rgb), 0.45);
-  color: var(--text-primary);
+.project-tab.is-active .tab-label {
+  color: var(--accent-tertiary);
 }
 
 /* ---------- Active Project Dossier Viewer ---------- */
@@ -226,31 +160,64 @@
   border: 1px solid rgba(var(--accent-tertiary-rgb), 0.65);
   padding: 1.5rem;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+  --cut-tl: 0px;
+  --cut-br: 36px;
 }
 
 .viewer-top {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.45rem;
   padding-bottom: 1rem;
   margin-bottom: 1.25rem;
   border-bottom: 1px solid var(--border-dim);
 }
 
-.viewer-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent-secondary);
-  margin-bottom: 0.25rem;
+.viewer-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
 }
 
 .viewer-title {
   font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-  margin: 0 0 0.2rem;
+  margin: 0;
+  line-height: 1.2;
   color: var(--accent-tertiary);
   text-shadow: 0 0 12px rgba(var(--accent-tertiary-rgb), 0.4);
+}
+
+.viewer-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.viewer-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  padding: 0.3rem 0.68rem;
+  background: rgba(var(--accent-primary-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-primary-rgb), 0.5);
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.viewer-link:hover {
+  background: rgba(var(--accent-primary-rgb), 0.2);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.viewer-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
 }
 
 .viewer-role {
@@ -259,19 +226,25 @@
   color: var(--text-secondary);
 }
 
-.viewer-actions {
-  display: flex;
+.viewer-hook-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-.viewer-link {
+.viewer-hook-chip {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  padding: 0.3rem 0.65rem;
   background: rgba(var(--accent-primary-rgb), 0.1);
-  border: 1px solid rgba(var(--accent-primary-rgb), 0.5);
   color: var(--accent-primary);
+  border: 1px solid rgba(var(--accent-primary-rgb), 0.45);
+  white-space: nowrap;
 }
 
 .viewer-grid {
@@ -521,116 +494,30 @@
   border: 1px solid var(--border-dim);
 }
 
-/* Integrated Sub-Nav Bar Docked to Top of Dossier */
-@media (min-width: 900px) {
-  .projects-deck {
-    display: block;
-  }
-
+/* ---------- Mobile Tab Stack (< 900px) ---------- */
+@media (max-width: 899px) {
   .project-tabs {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0.4rem;
-    margin-bottom: 0;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
   }
 
   .project-tab {
-    flex: 1 1 0;
-    min-width: 0;
+    flex: 1 1 auto;
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--border-dim);
     --cut-tl: 10px;
-    --cut-br: 0px;
-    border-bottom: none;
-    background: var(--bg-panel);
-  }
-
-  .project-tab:hover {
-    transform: none;
+    --cut-br: 14px;
   }
 
   .project-tab.is-active {
-    background: var(--bg-terminal);
-    box-shadow: none;
-  }
-
-  .project-tab .tab-spine {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    padding: 0.75rem 0.9rem;
-    font-family: var(--font-mono);
-  }
-
-  .project-tab .spine-index {
-    font-size: 0.82rem;
-    color: var(--accent-tertiary);
-  }
-
-  .project-tab .spine-title {
-    font-family: var(--font-display);
-    font-size: 1.02rem;
-    color: #ffffff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .project-tab.is-active .spine-title {
-    color: var(--accent-tertiary);
-  }
-
-  .project-tab .spine-status,
-  .project-tab .tab-card-body {
-    display: none;
-  }
-
-  /* Dock the viewer flush beneath the active sub-nav bar */
-  .project-viewer {
-    --cut-tl: 0px;
-    --cut-br: 36px;
-  }
-}
-/* ---------- Compact Horizontal Mobile Strip (< 900px) ---------- */
-@media (max-width: 899px) {
-  .project-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 0.75rem;
-    padding-bottom: 0.5rem;
-    margin-bottom: 1rem;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .project-tab {
-    flex: 0 0 210px;
-    scroll-snap-align: start;
-    --cut-tl: 10px;
-    --cut-br: 18px;
-  }
-
-  .project-tab:hover {
-    transform: none;
-  }
-
-  .tab-thumb-wrap {
-    aspect-ratio: 16 / 7;
-  }
-
-  .tab-meta {
-    padding: 0.65rem 0.8rem 0.75rem;
-    gap: 0.2rem;
-  }
-
-  .tab-title {
-    font-size: 1rem;
-  }
-
-  .tab-hook {
-    display: none;
+    border-bottom-color: rgba(var(--accent-tertiary-rgb), 0.65);
   }
 
   .project-viewer {
     padding: 1rem;
+    --cut-tl: 14px;
+    --cut-br: 24px;
   }
 }
