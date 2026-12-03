@@ -14,7 +14,7 @@
   --text-secondary: #cad8ed;
   --text-muted: #92a6c4;
 
-  /* Dominance-ordered accents (edit here to re-theme globally) */
+  /*accent colors / edit here to re-theme globally */
   --accent-primary: #00f0ff;
   --accent-primary-rgb: 0, 240, 255;
 

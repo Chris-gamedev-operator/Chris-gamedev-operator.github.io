@@ -503,7 +503,6 @@
 }
 
 /* ---------- >1600px Sleek Columns ---------- */
-/* I dont get where I made the project tabs long columns*/
 @media (min-width: 1600px) {
   .projects-deck {
     display: flex;
@@ -543,7 +542,6 @@
     height: auto;
   }
 
-  /* 1) Number + 2) Title stacked at top */
   .project-tab .tab-meta {
     order: -1;
     padding: 0.7rem 0.7rem 0.6rem;
@@ -567,10 +565,9 @@
 
   .project-tab .tab-role,
   .project-tab .tab-hook {
-    display: none;
+    display: inline-flex;
   }
 
-  /* 3) Fixed aspect & fixed height image below title */
   .project-tab .tab-thumb-wrap {
     flex: 0 0 auto;
     width: 100%;
